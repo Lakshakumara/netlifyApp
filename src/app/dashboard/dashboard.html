@@ -1,0 +1,32 @@
+<div class="toolbar">
+    <button (click)="switchView('week')" [class.active]="viewMode==='week'">
+        Week
+    </button>
+    <button (click)="switchView('month')" [class.active]="viewMode==='month'">
+        Month
+    </button>
+
+    <div class="week-nav" *ngIf="viewMode==='week'">
+        <button (click)="prevWeek()">◀</button>
+        <span>
+            {{ weekDays[0]?.date | date:'MMM d' }} -
+            {{ weekDays[6]?.date | date:'MMM d, yyyy' }}
+        </span>
+        <button (click)="nextWeek()">▶</button>
+    </div>
+</div>
+@if (viewMode === 'week') {
+<div class="calendar-grid week">
+    @for (day of weekDays; track day.date) {
+    <app-day-card [day]="day" (click)="!day.isPast && selectDay(day)" />
+    }
+</div>
+}
+
+@if (viewMode === 'month') {
+<div class="calendar-grid">
+    @for (day of days; track day.date) {
+    <app-day-card [day]="day" (click)="!day.isPast && selectDay(day)" />
+    }
+</div>
+}

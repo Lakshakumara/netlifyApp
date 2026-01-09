@@ -1,3 +1,11 @@
+ # Angular Bacis Configurations
+Routing: YES
+Stylesheet: SCSS
+SSR: NO
+Prerendering: NO
+Strict mode: YES
+Zoneless: NO
+
 # NetlifyApp
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.0.3.

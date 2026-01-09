@@ -1,0 +1,18 @@
+<div class="day-card" [class.disabled]="day.isPast" [class.today]="day.isToday" [class.sunday]="day.isSunday"
+    [class.saturday]="day.isSaturday" [class.holiday]="day.isHoliday">
+    <div class="date">
+        {{ day.date | date:'yyyy/MM/dd' }}
+    </div>
+
+    <div class="day-name">
+        {{ day.date | date:'EEEE' }}
+    </div>
+    <div class="holiday-name" *ngIf="day.holidayName">
+        {{ day.holidayName }}
+    </div>
+    <div class="count">
+        {{ day.booked }} / {{ day.total }}
+    </div>
+
+
+</div>
