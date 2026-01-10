@@ -6,9 +6,29 @@ Prerendering: NO
 Strict mode: YES
 Zoneless: NO
 
+
+# ng build --configuration production
+
 # NetlifyApp
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.0.3.
+
+# Backend NestJS
+create backend 
+npx @nestjs/cli new backend
+
+Install Neon + Prisma (BEST CHOICE)
+npm install prisma @prisma/client
+npm install @neondatabase/serverless
+npx prisma init
+
+# Config Neon Database
+backend/.env:
+DATABASE_URL="postgresql://USER:PASSWORD@ep-xxx.neon.tech/dbname?sslmode=require"
+
+# Make NestJS Serverless-Compatible
+
+npm install serverless-http
 
 ## Development server
 
