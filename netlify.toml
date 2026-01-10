@@ -1,11 +1,16 @@
 # example netlify.toml
 [build]
-  #command = "npm run build && cd backend && npm run build:lambda"
-  command = "ng build"
-  functions = "netlify/functions"
-  publish = "dist/netlifyApp/browser"
+  command = "cd frontend && npm run build && cd ..\\backend && npm run build:lambda"
+  publish = "frontend/dist/netlifyApp/browser"
+  functions = "functions"
 
-
+[dev]
+  framework = "#custom"
+  command = "start-dev.bat"
+  targetPort = 4200
+  publish = "frontend/dist/netlifyApp/browser"
+  functions = "functions"
+  port = 8888
 
 
   ## Uncomment to use this redirect for Single Page Applications like create-react-app.
